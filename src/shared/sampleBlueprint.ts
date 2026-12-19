@@ -1,0 +1,151 @@
+import type { VideoBlueprint } from './schema';
+
+export const SAMPLE_BLUEPRINT: VideoBlueprint = {
+  meta: {
+    title: 'দক্ষিণ এশিয়ার মানচিত্র কীভাবে তৈরি হলো?',
+    language: 'bn',
+    stylePreset: 'map_explainer',
+    aspectRatio: '9:16',
+    fps: 30,
+    durationSec: 18,
+    channelWatermark: 'Anti-premiere Studio',
+    audioVolume: 1,
+    bgMusicVolume: 0.14,
+  },
+  script:
+    'আজকের এই মানচিত্রটা খেয়াল করুন। ১৮৯৩ সালে ডুরান্ড লাইনের মাধ্যমে আফগানিস্তান আলাদা হয়। এরপর ১৯৪৭ সালে তৈরি হয় ভারত ও পাকিস্তান। আর ১৯৭১ সালের মুক্তিযুদ্ধের মাধ্যমে জন্ম নেয় স্বাধীন বাংলাদেশ!',
+  scenes: [
+    {
+      id: 'scene-1-overview',
+      kind: 'map',
+      startSec: 0,
+      endSec: 4.5,
+      headline: 'অখণ্ড মানচিত্র থেকে নতুন সীমান্ত',
+      yearBadge: 'ইতিহাস',
+      subtitle: 'দক্ষিণ এশিয়ার মানচিত্রটা একসময় কেমন ছিল?',
+      cameraFrom: { lon: 78.5, lat: 24.5, zoom: 2.3 },
+      cameraTo: { lon: 79.5, lat: 24.5, zoom: 2.75 },
+      highlights: [
+        { regionId: 'India', color: '#facc15', label: 'ভারত', flag: '🇮🇳', opacity: 0.88 },
+        { regionId: 'Pakistan', color: '#22c55e', label: 'পাকিস্তান', flag: '🇵🇰', opacity: 0.86 },
+        { regionId: 'Afghanistan', color: '#ef4444', label: 'আফগানিস্তান', flag: '🇦🇫', opacity: 0.85 },
+        { regionId: 'Nepal', color: '#a855f7', label: 'নেপাল', flag: '🇳🇵', opacity: 0.88 },
+        { regionId: 'Bhutan', color: '#f97316', label: 'ভুটান', flag: '🇧🇹', opacity: 0.88 },
+        { regionId: 'Bangladesh', color: '#10b981', label: 'বাংলাদেশ', flag: '🇧🇩', opacity: 0.9 },
+        { regionId: 'Myanmar', color: '#84cc16', label: 'মায়ানমার', flag: '🇲🇲', opacity: 0.84 },
+      ],
+      borderLines: [],
+      badges: [
+        {
+          icon: 'swords',
+          label: 'সীমান্তের গল্প',
+          screenPos: { x: 50, y: 24 },
+          accentColor: '#facc15',
+        },
+      ],
+    },
+    {
+      id: 'scene-2-durand-1893',
+      kind: 'map',
+      startSec: 4.5,
+      endSec: 9.0,
+      transition: 'fade',
+      headline: 'ডুরান্ড লাইন ও আফগানিস্তান',
+      yearBadge: '১৮৯৩',
+      subtitle: '১৮৯৩ সালে ব্রিটিশরা আফগানিস্তানের সাথে ডুরান্ড লাইন টেনে দেয়।',
+      cameraFrom: { lon: 74.0, lat: 29.0, zoom: 2.9 },
+      cameraTo: { lon: 68.5, lat: 33.0, zoom: 4.1 },
+      highlights: [
+        { regionId: 'Afghanistan', color: '#ef4444', label: 'আফগানিস্তান', flag: '🇦🇫', opacity: 0.9, pulse: true },
+        { regionId: 'British India', color: '#f59e0b', label: 'ব্রিটিশ ভারত', opacity: 0.45 },
+      ],
+      borderLines: [
+        {
+          name: 'ডুরান্ড লাইন',
+          color: '#fde047',
+          dashed: true,
+          points: [
+            [71.6, 36.8],
+            [71.2, 34.4],
+            [69.8, 32.9],
+            [67.5, 31.3],
+            [64.5, 29.5],
+            [61.5, 29.8],
+          ],
+        },
+      ],
+      badges: [
+        {
+          icon: 'soldier',
+          label: 'ব্রিটিশ চুক্তি',
+          lonLat: [72.5, 31.8],
+          accentColor: '#fde047',
+        },
+      ],
+    },
+    {
+      id: 'scene-3-partition-1947',
+      kind: 'map',
+      startSec: 9.0,
+      endSec: 13.5,
+      transition: 'fade',
+      headline: '১৯৪৭ সালের দেশভাগ',
+      yearBadge: '১৯৪৭',
+      subtitle: '১৯৪৭-এ জন্ম নেয় পশ্চিম পাকিস্তান ও পূর্ব পাকিস্তান।',
+      cameraFrom: { lon: 75.0, lat: 26.0, zoom: 3.1 },
+      cameraTo: { lon: 80.0, lat: 25.5, zoom: 2.9 },
+      highlights: [
+        { regionId: 'West Pakistan', color: '#22c55e', label: 'পশ্চিম পাকিস্তান', flag: '🇵🇰', opacity: 0.88, pulse: true },
+        { regionId: 'East Pakistan', color: '#16a34a', label: 'পূর্ব পাকিস্তান', flag: '🇵🇰', opacity: 0.88, pulse: true },
+        { regionId: 'India', color: '#64748b', label: 'ভারত', flag: '🇮🇳', opacity: 0.6 },
+      ],
+      borderLines: [
+        {
+          name: 'র‍্যাডক্লিফ লাইন',
+          color: '#fb7185',
+          dashed: false,
+          points: [
+            [74.5, 32.5],
+            [73.8, 30.2],
+            [71.0, 27.6],
+            [68.8, 24.4],
+          ],
+        },
+      ],
+      badges: [
+        {
+          icon: 'treaty',
+          label: 'দেশভাগ ১৯৪৭',
+          screenPos: { x: 50, y: 23 },
+          accentColor: '#fb7185',
+        },
+      ],
+    },
+    {
+      id: 'scene-4-bangladesh-1971',
+      kind: 'map',
+      startSec: 13.5,
+      endSec: 18.0,
+      transition: 'light_leak',
+      headline: 'স্বাধীন বাংলাদেশের জন্ম',
+      yearBadge: '১৯৭১',
+      subtitle: 'অবশেষে ১৯৭১ সালের মুক্তিযুদ্ধে পৃথিবীর মানচিত্রে এল স্বাধীন বাংলাদেশ!',
+      cameraFrom: { lon: 84.5, lat: 24.0, zoom: 3.2 },
+      cameraTo: { lon: 90.35, lat: 23.75, zoom: 5.8 },
+      highlights: [
+        { regionId: 'Bangladesh', color: '#10b981', label: 'বাংলাদেশ', flag: '🇧🇩', opacity: 0.94, pulse: true },
+        { regionId: 'India', color: '#475569', label: 'ভারত', opacity: 0.48 },
+        { regionId: 'Myanmar', color: '#475569', label: 'মায়ানমার', opacity: 0.48 },
+      ],
+      borderLines: [],
+      badges: [
+        {
+          icon: 'flag',
+          label: '১৬ ডিসেম্বর ১৯৭১',
+          screenPos: { x: 50, y: 28 },
+          accentColor: '#10b981',
+        },
+      ],
+    },
+  ],
+};
